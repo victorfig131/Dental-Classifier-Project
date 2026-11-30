@@ -118,18 +118,3 @@ Then open `http://localhost:8000`.
 - Private training data, personal test images, and generated local outputs are not meant to be committed.
 - The repo includes a `.gitignore` for local datasets, test media, detector training artifacts, and pipeline output folders.
 
-## Deployment notes
-
-By default, inference loads these model files:
-
-- `classifier/model/classifier_3class.pth`
-- `detector/mouth_detector/weights/best.pt`
-
-If you need different model locations in a hosted environment, set:
-
-- `CLASSIFIER_MODEL_PATH`
-- `MOUTH_DETECTOR_WEIGHTS_PATH`
-
-`vercel.json` is included for static frontend plus Python API routing.
-
-One practical caveat: this stack uses Python, Torch, YOLO, and MTCNN, so it can be heavy for serverless limits on platforms like Vercel. It is fine for a lightweight demo, but for more reliable inference workloads I would use a more ML-friendly host such as Render, Railway, Fly.io, Hugging Face Spaces, or a container-based VM service.
